@@ -43,7 +43,7 @@ CSRF_TRUSTED_ORIGINS = [
 
 ALLOWED_HOSTS = os.environ.get(
     'ALLOWED_HOSTS',
-    '127.0.0.1,localhost'
+    '127.0.0.1,localhost,securebiz.onrender.com'
 ).split(',')
 
 
