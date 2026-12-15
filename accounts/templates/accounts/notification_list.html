@@ -1,0 +1,36 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Notifications - SecureBiz</title>
+</head>
+<body>
+
+    <h2>Security Notifications</h2>
+
+    {% for notification in notifications %}
+        <div style="padding:15px; margin:10px; background:#f4f6f9;">
+            <p>{{ notification.message }}</p>
+            <small>{{ notification.created_at }}</small>
+
+{% if not notification.is_read %}
+    <strong>New</strong>
+
+    <form method="POST" action="{% url 'mark_notification_read' notification.id %}">
+        {% csrf_token %}
+        <button type="submit">Mark as Read</button>
+    </form>
+
+{% else %}
+    <strong>Read</strong>
+{% endif %}
+
+        </div>
+    {% empty %}
+        <p>No notifications available.</p>
+    {% endfor %}
+
+    <a href="{% url 'dashboard' %}">Back to Dashboard</a>
+
+</body>
+</html>

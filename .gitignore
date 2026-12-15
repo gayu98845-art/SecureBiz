@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Django
+*.log
+db.sqlite3
+media/
+staticfiles/
+
+# Virtual Environment
+venv/
+env/
+.venv/
+
+# Secret files
+.env
+
+# VS Code
+.vscode/
+
+# Personal configuration
+.gitconfig
+.copilot/
+.github-copilot-cli/

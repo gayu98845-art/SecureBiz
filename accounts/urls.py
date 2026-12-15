@@ -1,0 +1,26 @@
+from django.urls import path
+from . import views
+urlpatterns = [
+    path('', views.user_login, name='home'),
+    path('dashboard/', views.dashboard, name='dashboard'),
+    path('staff/', views.staff_list, name='staff_list'),
+    path('add-staff/', views.add_staff, name='add_staff'),
+    path('edit-staff/<int:user_id>/', views.edit_staff, name='edit_staff'),
+    path('delete-staff/<int:user_id>/', views.delete_staff, name='delete_staff'),
+    path('login/', views.user_login, name='login'),
+    path('staff-dashboard/', views.staff_dashboard, name='staff_dashboard'),
+    path('profile/', views.profile, name='profile'),
+path('change-password/', views.change_password, name='change_password'),
+path('logout/', views.user_logout, name='logout'),
+path('add-incident/', views.add_incident, name='add_incident'),
+path('incident-reports/', views.incident_list, name='incident_list'),
+path('update-incident/<int:incident_id>/', views.update_incident_status, name='update_incident_status'),
+path('edit-incident/<int:incident_id>/', views.edit_incident, name='edit_incident'),
+path('delete-incident/<int:incident_id>/', views.delete_incident, name='delete_incident'),
+path('security-monitoring/', views.security_monitoring, name='security_monitoring'),
+path('security-reports/', views.security_reports, name='security_reports'),
+path('audit-logs/', views.audit_logs, name='audit_logs'),
+path('download-security-report/', views.download_security_report, name='download_security_report'),
+path('notifications/', views.notification_list, name='notification_list'),
+path('mark-notification-read/<int:notification_id>/', views.mark_notification_read, name='mark_notification_read'),
+]

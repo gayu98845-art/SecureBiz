@@ -1,0 +1,36 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Staff Dashboard - SecureBiz</title>
+</head>
+<body>
+
+    <h1>Welcome to SecureBiz</h1>
+    <h2>Staff Dashboard</h2>
+
+    <p>Welcome, {{ request.user.username }}!</p>
+    <p>Your Role: {{ request.user.role }}</p>
+
+    <hr>
+
+    <h3>Staff Panel</h3>
+
+    <a href="{% url 'profile' %}">My Profile</a>
+    <br><br>
+
+    <a href="{% url 'change_password' %}">Change Password</a>
+    <br><br>
+
+<a href="{% url 'add_incident' %}">
+    Report Security Incident
+</a>
+
+
+    <form method="POST" action="{% url 'logout' %}">
+        {% csrf_token %}
+        <button type="submit">Logout</button>
+    </form>
+
+</body>
+</html>

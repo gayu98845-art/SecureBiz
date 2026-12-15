@@ -1,0 +1,19 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Incident - SecureBiz</title>
+</head>
+<body>
+    <h2>Edit Incident</h2>
+
+    <form method="POST">
+        {% csrf_token %}
+        {{ form.as_p }}
+
+        <button type="submit">Save Changes</button>
+    </form>
+
+    <a href="{% url 'incident_list' %}">Back to Incident Reports</a>
+</body>
+</html>

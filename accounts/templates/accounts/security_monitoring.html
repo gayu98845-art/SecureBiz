@@ -1,0 +1,76 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Security Monitoring - SecureBiz</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            padding: 30px;
+        }
+
+        h2 {
+            color: #1e3a5f;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 2px 8px #ddd;
+        }
+
+        .number {
+            font-size: 30px;
+            font-weight: bold;
+            color: #1e3a5f;
+        }
+    </style>
+</head>
+<body>
+
+<h2>Security Monitoring Dashboard</h2>
+
+<div class="cards">
+
+    <div class="card">
+        <h3>Total Incidents</h3>
+        <p class="number">{{ total_incidents }}</p>
+    </div>
+
+    <div class="card">
+        <h3>Pending</h3>
+        <p class="number">{{ pending_incidents }}</p>
+    </div>
+
+    <div class="card">
+        <h3>In Progress</h3>
+        <p class="number">{{ in_progress_incidents }}</p>
+    </div>
+
+    <div class="card">
+        <h3>Resolved</h3>
+        <p class="number">{{ resolved_incidents }}</p>
+    </div>
+
+    <div class="card">
+        <h3>High Risk</h3>
+        <p class="number">{{ high_risk_incidents }}</p>
+    </div>
+
+</div>
+
+<br>
+
+<a href="{% url 'dashboard' %}">Back to Manager Dashboard</a>
+
+</body>
+</html>

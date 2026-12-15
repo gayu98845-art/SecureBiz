@@ -1,0 +1,54 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Security Reports - SecureBiz</title>
+</head>
+<body>
+
+    <h1>SecureBiz - Security Reports</h1>
+
+    <h2>Incident Summary</h2>
+
+<h2>Filter Reports by Date</h2>
+
+<form method="GET">
+    <label>Start Date:</label>
+    <input type="date" name="start_date" value="{{ start_date }}">
+
+    <label>End Date:</label>
+    <input type="date" name="end_date" value="{{ end_date }}">
+
+    <button type="submit">Filter Reports</button>
+
+    <a href="{% url 'security_reports' %}">Clear Filter</a>
+    <a href="{% url 'download_security_report' %}">
+    Download Security Report
+</a>
+</form>
+
+<hr>
+
+    <h3>Total Incidents: {{ total_incidents }}</h3>
+
+    <hr>
+
+    <h2>Severity-wise Reports</h2>
+    <p>Low: {{ low_count }}</p>
+    <p>Medium: {{ medium_count }}</p>
+    <p>High: {{ high_count }}</p>
+    <p>Critical: {{ critical_count }}</p>
+
+    <hr>
+
+    <h2>Status-wise Reports</h2>
+    <p>Pending: {{ pending_count }}</p>
+    <p>In Progress: {{ in_progress_count }}</p>
+    <p>Resolved: {{ resolved_count }}</p>
+
+    <br>
+
+    <a href="{% url 'dashboard' %}">Back to Manager Dashboard</a>
+
+</body>
+</html>
